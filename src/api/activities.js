@@ -35,3 +35,25 @@ export async function createActivity(token, activity) {
     throw Error(result.message);
   }
 }
+
+/**
+ * Deletes an activity by ID.
+ * A valid token is required, and the user must be the creator.
+ */
+export async function deleteActivity(token, id) {
+  if (!token) {
+    throw Error("You must be signed in to delete an activity.");
+  }
+
+  const response = await fetch(API + "/activities/" + id, {
+    method: "DELETE",
+    headers: {
+      Authorization: "Bearer " + token,
+    },
+  });
+
+  if (!response.ok) {
+    const result = await response.json();
+    throw Error(result.message);
+  }
+}
